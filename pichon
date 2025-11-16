@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thanksgiving Family Games – 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf6ef;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #d9792b;
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    header .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    nav {
+      background: #f1d2a5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #e1b67d;
+    }
+    nav button {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      background: #f7e4c3;
+      color: #444;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    nav button.active {
+      background: #d9792b;
+      color: white;
+      font-weight: bold;
+    }
+    main {
+      max-width: 1100px;
+      margin: 16px auto 32px;
+      padding: 0 12px;
+    }
+    section {
+      background: white;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+    h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+    .mode-toggle {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-toggle button {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      background: #eee;
+      color: #333;
+    }
+    .mode-toggle button.active {
+      background: #d9792b;
+      color: white;
+      font-weight: bold;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: #aa5500;
+      margin-top: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    th {
+      background: #f6e4c8;
+    }
+    input.score-input {
+      width: 60px;
+      padding: 3px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .btn-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: #d9792b;
+      color: white;
+      font-size: 0.85rem;
+    }
+    button.secondary {
+      background: #777;
+    }
+    button.small {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+    }
+    .scoreboard-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .team-card {
+      flex: 1 1 220px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff7ea;
+      border: 1px solid #f0d4a5;
+      font-size: 0.9rem;
+    }
+    .team-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+    .team-rank {
+      font-weight: bold;
+      font-size: 0.9rem;
+      color: #b35412;
+    }
+    .prize-box {
+      margin-top: 8px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #e9f8e6;
+      border: 1px solid #9bcf8b;
+      font-size: 0.9rem;
+    }
+    .prize-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #27632a;
+    }
+    .pill {
+      display: inline-block;
+      background: #f3e2c8;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      margin: 2px 4px 2px 0;
+    }
+    .readonly-overlay {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .field-row label {
+      font-size: 0.85rem;
+    }
+    .field-row input,
+    .field-row select {
+      padding: 4px 6px;
+      font-size: 0.85rem;
+    }
+    /* Home hero + gallery */
+    .hero {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .hero-emoji {
+      font-size: 4rem;
+    }
+    .hero-caption {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #b35412;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+    .gallery-controls {
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .gallery-item {
+      background: #faf6ef;
+      border-radius: 6px;
+      padding: 4px;
+      border: 1px solid #e1d4c0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gallery-item img {
+      max-width: 100%;
+      border-radius: 4px;
+      display: block;
+    }
+    .gallery-item span {
+      font-size: 0.7rem;
+      color: #666;
+      margin-top: 4px;
+    }
+    @media (max-width: 720px) {
+      header h1 {
+        font-size: 1.2rem;
+      }
+      th, td {
+        font-size: 0.8rem;
+        padding: 4px;
+      }
+      input.score-input {
+        width: 48px;
+        font-size: 0.8rem;
+      }
+      .team-card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Thanksgiving Family Games 2025</h1>
+  <div class="subtitle">Peace on Thanksgiving 2025 • Family • Fun • Memories</div>
+</header>
+
+<nav>
+  <button id="navHome" class="active" onclick="showSection('homeSection')">Home</button>
+  <button id="navScores" onclick="showSection('scoresWrapper')">Scoreboard</button>
+  <button id="navRules" onclick="showSection('rulesSection')">Rules</button>
+  <button id="navTasks" onclick="showSection('tasksSection')">Tasks</button>
+  <button id="navPeople" onclick="showSection('peopleSection')">People</button>
+</nav>
+
+<main>
+  <!-- HOME SECTION -->
+  <section id="homeSection">
+    <div class="hero">
+      <div class="hero-emoji">🦃</div>
+      <div class="hero-caption">Peace on Thanksgiving 2025</div>
+      <div class="hero-sub">
+        Welcome to the family hub for games, scores, and memories.<br/>
+        Upload photos from today so we can remember this Thanksgiving together.
+      </div>
+    </div>
+
+    <div class="gallery-controls">
+      <p><strong>Upload Party Photos</strong></p>
+      <p class="note">
+        Guests can choose photos from their device. Pictures are stored in this browser on this device
+        (they won’t upload to the internet automatically).
+      </p>
+      <input type="file" id="photoInput" accept="image/*" multiple />
+      <button type="button" onclick="handlePhotoUpload()">Add Photos</button>
+      <button type="button" class="secondary small" onclick="clearPhotos()">Clear All Photos</button>
+    </div>
+
+    <h3 style="margin-top:16px;">Photo Gallery</h3>
+    <div id="photoGallery" class="gallery-grid">
+      <em style="font-size:0.85rem; color:#777;">No photos yet. Add some from your camera or gallery.</em>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD + STANDINGS WRAPPER -->
+  <div id="scoresWrapper" style="display:none;">
+    <!-- MODE TOGGLE -->
+    <section>
+      <h2>View Mode</h2>
+      <div class="mode-toggle">
+        <span>Current mode:</span>
+        <button id="audienceBtn" class="active" type="button" onclick="setMode('audience')">Audience View (read-only)</button>
+        <button id="judgeBtn" type="button" onclick="setMode('judge')">Judge View (edit scores)</button>
+      </div>
+      <p class="note">
+        Audience View is safe to show on any phone. Judge View is for Doland or the scorekeeper to update scores.
+      </p>
+    </section>
+
+    <!-- SCORES TABLE -->
+    <section id="scoresSection">
+      <h2>Scores by Event</h2>
+      <p class="note">
+        After each event, enter points for each team. You can use your own scoring or click
+        “Auto 4–3–2–1” for that event.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Team 1 – Jeremy</th>
+            <th>Team 2 – Joan</th>
+            <th>Team 3 – Alexis</th>
+            <th>Team 4 – Alvin</th>
+            <th>Quick Scoring</th>
+          </tr>
+        </thead>
+        <tbody id="score-table-body">
+          <!-- rows injected via JS -->
+        </tbody>
+      </table>
+
+      <div class="btn-row">
+        <button type="button" onclick="resetScores()">Reset All Scores</button>
+      </div>
+      <p class="note">
+        Scores are saved locally in this browser (local storage). If you close and reopen on the same device, scores will still be there.
+      </p>
+    </section>
+
+    <!-- CURRENT STANDINGS & PRIZE SPLIT -->
+    <section>
+      <h2>Current Standings & $100 Prize</h2>
+      <div id="summary" class="scoreboard-summary"></div>
+
+      <div id="prizeBox" class="prize-box">
+        <div class="prize-title">$100 Prize Distribution</div>
+        <div id="prizeContent">
+          Once you enter scores, the winning team and under-25 split will appear here.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RULES SECTION -->
+  <section id="rulesSection" style="display:none;">
+    <h2>Game Rules</h2>
+
+    <h3>Pictionary</h3>
+    <ul>
+      <li>4 teams: each round, one team draws while the other 3 guess.</li>
+      <li>Rotate drawing team so each team draws once.</li>
+      <li>If any team guesses correctly: that guessing team gets 1 point, and the drawing team also gets 1 point.</li>
+    </ul>
+
+    <h3>Darts</h3>
+    <ul>
+      <li>Bullseye (center red): <strong>50 points</strong></li>
+      <li>Outer blue circle: <strong>25 points</strong></li>
+      <li>Inner thin number ring: <strong>3× the number</strong></li>
+      <li>Outer thick number ring: <strong>2× the number</strong></li>
+      <li>All other dartboard areas: face value of the number.</li>
+      <li>Each team selects 2 players; first to 300 points wins.</li>
+      <li>Event points: 1st = 4 pts, 2nd = 3 pts, 3rd = 2 pts, 4th = 1 pt.</li>
+    </ul>
+
+    <h3>Badminton</h3>
+    <ul>
+      <li>Play to 21 points.</li>
+      <li>Serve switches every 5 points (0–5, 5–10, 10–15, etc.).</li>
+      <li>Semifinals: Team 1 vs Team 2, Team 3 vs Team 4 → winners play for 1st/2nd, losers play for 3rd/4th.</li>
+    </ul>
+
+    <h3>Balloon Pop</h3>
+    <ul>
+      <li>3 players per team; they <strong>cannot</strong> be the same players used in darts or badminton.</li>
+      <li>Balloons are tied to ankles. Last team with an unpopped balloon wins.</li>
+      <li>Points: 1st = 4 pts, 2nd = 3 pts, 3rd = 2 pts, 4th = 1 pt.</li>
+    </ul>
+
+    <h3>Karaoke</h3>
+    <ul>
+      <li>Each team must have 1 lead singer + at least 2 background dancers.</li>
+      <li>Background dancers are also scored; costumes give bonus.</li>
+      <li>Captains must pick songs <strong>before Thanksgiving</strong> and rehearse.</li>
+      <li>Judging categories (1–10 each): Creativity, Lead Singer, Backup Dancers, Team Coordination, Entertainment, Costumes/Props, Overall Impression.</li>
+    </ul>
+
+    <h3>Talent Show</h3>
+    <ul>
+      <li>Open format performance (singing, comedy, skits, dancing, etc.).</li>
+      <li>Scored like Karaoke on creativity and entertainment.</li>
+    </ul>
+
+    <h3>Prize Rule</h3>
+    <ul>
+      <li>Team with the highest total points after all events wins <strong>$100</strong>.</li>
+      <li>The $100 is split equally among all players on the winning team who are <strong>under 25 years old</strong>.</li>
+      <li>If a winning team has no under-25 players, Doland will decide how to award or reassign the prize.</li>
+    </ul>
+  </section>
+
+  <!-- TASK SHEET -->
+  <section id="tasksSection" style="display:none;">
+    <h2>Task Sheet & Timeline</h2>
+
+    <h3>Day Before Thanksgiving – Prep</h3>
+    <ul>
+      <li><strong>12:00 PM – Setup Begins</strong></li>
+      <li><strong>Joan:</strong> Decorations, non-alcoholic beverages.</li>
+      <li><strong>Jeremy:</strong> Bring karaoke machine, iPad for Pictionary, alcoholic beverages, HoneyBaked Ham.</li>
+      <li><strong>Nicole:</strong> Sweet potato casserole.</li>
+      <li><strong>Danielle:</strong> Bread pudding.</li>
+      <li><strong>Doland & Alvin:</strong> Brisket on Jeremy’s grill.</li>
+      <li><strong>Supplies needed:</strong> 13 extra chairs, 2 tables, chafing dishes.</li>
+    </ul>
+
+    <h3>Thanksgiving Day</h3>
+    <ul>
+      <li><strong>12:30 PM – Thanksgiving Prayer</strong><br/>
+        Led by: Jacob, Eli, Madison, Mia, Aaliyah, Amelia.
+      </li>
+      <li><strong>12:40 PM – Food (Buffet Style)</strong></li>
+      <li><strong>Alvin’s Turkey Tradition:</strong> Burns the turkey today only.</li>
+      <li><strong>1:30 PM – Games Begin</strong><br/>
+        Order: Badminton, Balloon Pop, Darts, Karaoke, Talent Show (final event).
+      </li>
+    </ul>
+  </section>
+
+  <!-- PEOPLE / ADD PERSON -->
+  <section id="peopleSection" style="display:none;">
+    <h2>Participants & Add Person</h2>
+    <p class="note">
+      Use this to add any extra family or friends. If they are under 25 and assigned to a team, they will be included in the $100 prize split if their team wins.
+    </p>
+
+    <div class="field-row">
+      <label>
+        Name:
+        <input type="text" id="addName" placeholder="Full name" />
+      </label>
+      <label>
+        Age:
+        <input type="number" id="addAge" min="0" max="120" placeholder="Age" />
+      </label>
+      <label>
+        Team:
+        <select id="addTeam">
+          <option value="">Unassigned</option>
+          <option value="team1">Team 1 – Jeremy</option>
+          <option value="team2">Team 2 – Joan</option>
+          <option value="team3">Team 3 – Alexis</option>
+          <option value="team4">Team 4 – Alvin</option>
+        </select>
+      </label>
+      <button type="button" id="addPersonBtn">Add Person</button>
+    </div>
+
+    <p class="note">
+      Example: if you add "Kayla, 18, Team 2", she will be included in the prize split if Team 2 wins.
+    </p>
+
+    <h3>Extra Added People</h3>
+    <div id="extraPeopleList">
+      <em>No extra people added yet.</em>
+    </div>
+
+    <h3 style="margin-top:16px;">Teams & Under-25 Players</h3>
+
+    <div class="team-card">
+      <h3>🟧 Team 1 – Jeremy (Captain)</h3>
+      <div><strong>Members:</strong> Jeremy (42), Madison (21), Peyton (26), Missy (56), Nicole (50), Eli (19), Millie (5 – bonus)</div>
+      <div style="margin-top:4px;"><strong>Under 25 on Team 1:</strong>
+        <span class="pill">Madison (21)</span>
+        <span class="pill">Eli (19)</span>
+        <span class="pill">Millie (5)</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <h3>🟦 Team 2 – Joan (Captain)</h3>
+      <div><strong>Members:</strong> Joan (42), Jacob (17), Mia (21), Danielle (50), Joe (84)</div>
+      <div style="margin-top:4px;"><strong>Under 25 on Team 2:</strong>
+        <span class="pill">Jacob (17)</span>
+        <span class="pill">Mia (21)</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <h3>🟩 Team 3 – Alexis (Captain)</h3>
+      <div><strong>Members:</strong> Alexis (30), Aaliyah (23), Mira (22), Rebecca (35), Jaicee (19)</div>
+      <div style="margin-top:4px;"><strong>Under 25 on Team 3:</strong>
+        <span class="pill">Aaliyah (23)</span>
+        <span class="pill">Mira (22)</span>
+        <span class="pill">Jaicee (19)</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <h3>🟥 Team 4 – Alvin (Captain)</h3>
+      <div><strong>Members:</strong> Alvin (56), Lil Alvin (30), Geraldine (80), Missy (56)</div>
+      <div style="margin-top:4px;"><strong>Under 25 on Team 4:</strong> None</div>
+    </div>
+
+    <h3 style="margin-top:16px;">Master Name List</h3>
+    <div id="masterNames"></div>
+  </section>
+</main>
+
+<script>
+  // --- Sections / Nav ---
+  function showSection(sectionId) {
+    const sections = ["homeSection", "scoresWrapper", "rulesSection", "tasksSection", "peopleSection"];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = (id === sectionId) ? "" : "none";
+    });
+
+    const navButtons = {
+      homeSection: "navHome",
+      scoresWrapper: "navScores",
+      rulesSection: "navRules",
+      tasksSection: "navTasks",
+      peopleSection: "navPeople"
+    };
+    Object.values(navButtons).forEach(btnId => {
+      const btn = document.getElementById(btnId);
+      if (btn) btn.classList.remove("active");
+    });
+    const activeBtnId = navButtons[sectionId];
+    const activeBtn = document.getElementById(activeBtnId);
+    if (activeBtn) activeBtn.classList.add("active");
+  }
+
+  // --- Data model ---
+  const events = [
+    "Pictionary",
+    "Badminton",
+    "Balloon Pop",
+    "Darts",
+    "Karaoke",
+    "Talent Show"
+  ];
+
+  const teams = [
+    { id: "team1", name: "Team 1 – Jeremy" },
+    { id: "team2", name: "Team 2 – Joan" },
+    { id: "team3", name: "Team 3 – Alexis" },
+    { id: "team4", name: "Team 4 – Alvin" }
+  ];
+
+  // Base under-25 members by team
+  const baseUnder25ByTeam = {
+    team1: ["Madison (21)", "Eli (19)", "Millie (5)"],
+    team2: ["Jacob (17)", "Mia (21)"],
+    team3: ["Aaliyah (23)", "Mira (22)", "Jaicee (19)"],
+    team4: [] // none
+  };
+
+  // Base names (static)
+  const baseNameList = [
+    "Aaliyah","Alexis","Alvin","Amelia","Danielle","Dolan","Eli","Geraldine",
+    "Jacob","Jaicee","Joan","Joe","Jeremy","Lil Alvin","Madison","Mia","Millie",
+    "Mira","Missy","Nicole","Peyton","Rebecca"
+  ];
+
+  let extraParticipants = []; // { name, age, teamId }
+  let photos = []; // { dataUrl, timestamp }
+
+  const STORAGE_KEY = "thanksgivingScores_v1_modeC";
+  const EXTRA_KEY = "thanksgivingExtraPeople_v1";
+  const PHOTOS_KEY = "thanksgivingPhotos_v1";
+
+  // --- Build score table ---
+  function buildTable() {
+    const tbody = document.getElementById("score-table-body");
+    tbody.innerHTML = "";
+
+    events.forEach(eventName => {
+      const tr = document.createElement("tr");
+
+      const tdEvent = document.createElement("td");
+      tdEvent.textContent = eventName;
+      tr.appendChild(tdEvent);
+
+      teams.forEach(team => {
+        const td = document.createElement("td");
+        const input = document.createElement("input");
+        input.type = "number";
+        input.className = "score-input";
+        input.min = "0";
+        input.dataset.event = eventName;
+        input.dataset.team = team.id;
+        input.addEventListener("input", () => {
+          if (input.value === "") return saveScoresAndUpdate();
+          const val = parseInt(input.value, 10);
+          if (isNaN(val) || val < 0) {
+            input.value = "";
+          }
+          saveScoresAndUpdate();
+        });
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+
+      const tdQuick = document.createElement("td");
+      const btnQuick = document.createElement("button");
+      btnQuick.type = "button";
+      btnQuick.className = "small";
+      btnQuick.textContent = "Auto 4–3–2–1";
+      btnQuick.addEventListener("click", () => autoAssignForEvent(eventName));
+      tdQuick.appendChild(btnQuick);
+      tr.appendChild(tdQuick);
+
+      tbody.appendChild(tr);
+    });
+
+    loadScores();
+  }
+
+  // --- Scores helpers ---
+  function getScoresFromInputs() {
+    const inputs = document.querySelectorAll("input.score-input");
+    const scores = {};
+    inputs.forEach(input => {
+      const eventName = input.dataset.event;
+      const teamId = input.dataset.team;
+      const val = input.value === "" ? 0 : parseInt(input.value, 10) || 0;
+      if (!scores[eventName]) scores[eventName] = {};
+      scores[eventName][teamId] = val;
+    });
+    return scores;
+  }
+
+  function applyScoresToInputs(scores) {
+    const inputs = document.querySelectorAll("input.score-input");
+    inputs.forEach(input => {
+      const eventName = input.dataset.event;
+      const teamId = input.dataset.team;
+      if (scores[eventName] && typeof scores[eventName][teamId] !== "undefined") {
+        input.value = scores[eventName][teamId];
+      } else {
+        input.value = "";
+      }
+    });
+  }
+
+  function saveScoresAndUpdate() {
+    const scores = getScoresFromInputs();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+    updateSummaryAndPrize();
+  }
+
+  function loadScores() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const scores = JSON.parse(raw);
+      applyScoresToInputs(scores);
+    } catch (e) {
+      console.warn("Could not parse saved scores", e);
+    }
+    updateSummaryAndPrize();
+  }
+
+  function autoAssignForEvent(eventName) {
+    const scores = getScoresFromInputs();
+    const eventScores = scores[eventName] || {};
+
+    const sortedTeams = teams.slice().sort((a, b) => {
+      const va = eventScores[a.id] || 0;
+      const vb = eventScores[b.id] || 0;
+      return vb - va;
+    });
+
+    const pointsByRank = [4, 3, 2, 1];
+    if (!scores[eventName]) scores[eventName] = {};
+    sortedTeams.forEach((team, index) => {
+      scores[eventName][team.id] = pointsByRank[index];
+    });
+
+    applyScoresToInputs(scores);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+    updateSummaryAndPrize();
+  }
+
+  function resetScores() {
+    if (!confirm("Reset all scores to 0?")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    const inputs = document.querySelectorAll("input.score-input");
+    inputs.forEach(input => { input.value = ""; });
+    updateSummaryAndPrize();
+  }
+
+  // --- Extra participants (add people) ---
+  function loadExtraParticipants() {
+    const raw = localStorage.getItem(EXTRA_KEY);
+    if (!raw) {
+      extraParticipants = [];
+      renderExtraPeopleList();
+      renderMasterNameList();
+      return;
+    }
+    try {
+      extraParticipants = JSON.parse(raw) || [];
+    } catch (e) {
+      extraParticipants = [];
+    }
+    renderExtraPeopleList();
+    renderMasterNameList();
+    updateSummaryAndPrize();
+  }
+
+  function saveExtraParticipants() {
+    localStorage.setItem(EXTRA_KEY, JSON.stringify(extraParticipants));
+  }
+
+  function handleAddPerson() {
+    const nameInput = document.getElementById("addName");
+    const ageInput = document.getElementById("addAge");
+    const teamSelect = document.getElementById("addTeam");
+
+    const name = (nameInput.value || "").trim();
+    const ageVal = ageInput.value ? parseInt(ageInput.value, 10) : null;
+    const teamId = teamSelect.value;
+
+    if (!name) {
+      alert("Please enter a name.");
+      return;
+    }
+    if (ageVal === null || isNaN(ageVal) || ageVal < 0) {
+      alert("Please enter a valid age.");
+      return;
+    }
+
+    extraParticipants.push({ name, age: ageVal, teamId: teamId || "" });
+    saveExtraParticipants();
+    renderExtraPeopleList();
+    renderMasterNameList();
+    updateSummaryAndPrize();
+
+    nameInput.value = "";
+    ageInput.value = "";
+    teamSelect.value = "";
+  }
+
+  function renderExtraPeopleList() {
+    const container = document.getElementById("extraPeopleList");
+    container.innerHTML = "";
+
+    if (!extraParticipants.length) {
+      container.innerHTML = "<em>No extra people added yet.</em>";
+      return;
+    }
+
+    const ul = document.createElement("ul");
+    extraParticipants.forEach(p => {
+      const li = document.createElement("li");
+      const teamLabel = p.teamId
+        ? teams.find(t => t.id === p.teamId)?.name || "Unknown team"
+        : "Unassigned";
+      li.textContent = `${p.name} (${p.age}) – ${teamLabel}`;
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+  }
+
+  function renderMasterNameList() {
+    const container = document.getElementById("masterNames");
+    container.innerHTML = "";
+
+    const allNames = new Set(baseNameList);
+    extraParticipants.forEach(p => allNames.add(p.name));
+
+    Array.from(allNames)
+      .sort((a, b) => a.localeCompare(b))
+      .forEach(name => {
+        const span = document.createElement("span");
+        span.className = "pill";
+        span.textContent = name;
+        container.appendChild(span);
+      });
+  }
+
+  // --- Standings + prize ---
+  function updateSummaryAndPrize() {
+    const scores = getScoresFromInputs();
+    const totals = {};
+    teams.forEach(team => {
+      totals[team.id] = 0;
+    });
+
+    Object.keys(scores).forEach(eventName => {
+      const eventScores = scores[eventName];
+      teams.forEach(team => {
+        if (eventScores && typeof eventScores[team.id] === "number") {
+          totals[team.id] += eventScores[team.id];
+        }
+      });
+    });
+
+    const ranked = teams
+      .map(team => ({ ...team, total: totals[team.id] || 0 }))
+      .sort((a, b) => b.total - a.total);
+
+    const summaryDiv = document.getElementById("summary");
+    if (summaryDiv) {
+      summaryDiv.innerHTML = "";
+      ranked.forEach((team, index) => {
+        const card = document.createElement("div");
+        card.className = "team-card";
+
+        const rank = index + 1;
+        let rankText = rank + "th";
+        if (rank === 1) rankText = "1st 🥇";
+        if (rank === 2) rankText = "2nd 🥈";
+        if (rank === 3) rankText = "3rd 🥉";
+        if (rank === 4) rankText = "4th";
+
+        card.innerHTML = `
+          <h3>${team.name}</h3>
+          <div class="team-rank">Rank: ${rankText}</div>
+          <div>Total Points: <strong>${team.total}</strong></div>
+        `;
+        summaryDiv.appendChild(card);
+      });
+    }
+
+    const prizeDiv = document.getElementById("prizeContent");
+    if (!prizeDiv) return;
+
+    if (ranked.length === 0 || ranked[0].total === 0) {
+      prizeDiv.textContent = "Once at least one event has points, the $100 prize split will appear here.";
+      return;
+    }
+
+    const winningTeam = ranked[0];
+    const baseList = baseUnder25ByTeam[winningTeam.id] || [];
+    const dynamicList = extraParticipants
+      .filter(p => p.teamId === winningTeam.id && p.age < 25)
+      .map(p => `${p.name} (${p.age})`);
+
+    const combined = baseList.concat(dynamicList);
+    const prizeTotal = 100;
+
+    if (!combined.length) {
+      prizeDiv.innerHTML = `
+        Winning Team: <strong>${winningTeam.name}</strong><br/>
+        <em>No under-25 players on this team. Doland will decide how to handle the $100 prize.</em>
+      `;
+    } else {
+      const perPerson = (prizeTotal / combined.length).toFixed(2);
+      prizeDiv.innerHTML = `
+        Winning Team: <strong>${winningTeam.name}</strong><br/>
+        Under-25 recipients (${combined.length}): ${combined.join(", ")}<br/>
+        Each under-25 player receives: <strong>$${perPerson}</strong>
+      `;
+    }
+  }
+
+  // --- Mode toggle ---
+  function setMode(mode) {
+    const scoresSection = document.getElementById("scoresSection");
+    const inputs = document.querySelectorAll("input.score-input");
+    const audienceBtn = document.getElementById("audienceBtn");
+    const judgeBtn = document.getElementById("judgeBtn");
+
+    if (!scoresSection) return;
+
+    if (mode === "judge") {
+      scoresSection.classList.remove("readonly-overlay");
+      inputs.forEach(input => input.disabled = false);
+      if (judgeBtn) judgeBtn.classList.add("active");
+      if (audienceBtn) audienceBtn.classList.remove("active");
+    } else {
+      scoresSection.classList.add("readonly-overlay");
+      inputs.forEach(input => input.disabled = true);
+      if (audienceBtn) audienceBtn.classList.add("active");
+      if (judgeBtn) judgeBtn.classList.remove("active");
+    }
+  }
+
+  // --- Photo upload / gallery ---
+  function loadPhotos() {
+    const raw = localStorage.getItem(PHOTOS_KEY);
+    if (!raw) {
+      photos = [];
+      renderPhotoGallery();
+      return;
+    }
+    try {
+      photos = JSON.parse(raw) || [];
+    } catch (e) {
+      photos = [];
+    }
+    renderPhotoGallery();
+  }
+
+  function savePhotos() {
+    localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos));
+  }
+
+  function handlePhotoUpload() {
+    const input = document.getElementById("photoInput");
+    if (!input || !input.files || !input.files.length) {
+      alert("Please choose one or more images first.");
+      return;
+    }
+
+    const files = Array.from(input.files);
+    let remaining = files.length;
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        photos.push({
+          dataUrl: e.target.result,
+          timestamp: new Date().toISOString()
+        });
+        remaining--;
+        if (remaining === 0) {
+          savePhotos();
+          renderPhotoGallery();
+          input.value = "";
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderPhotoGallery() {
+    const gallery = document.getElementById("photoGallery");
+    if (!gallery) return;
+    gallery.innerHTML = "";
+
+    if (!photos.length) {
+      gallery.innerHTML = '<em style="font-size:0.85rem; color:#777;">No photos yet. Add some from your camera or gallery.</em>';
+      return;
+    }
+
+    photos.forEach(p => {
+      const item = document.createElement("div");
+      item.className = "gallery-item";
+      const img = document.createElement("img");
+      img.src = p.dataUrl;
+      img.alt = "Thanksgiving photo";
+      const t = document.createElement("span");
+      const date = new Date(p.timestamp);
+      t.textContent = date.toLocaleString();
+      item.appendChild(img);
+      item.appendChild(t);
+      gallery.appendChild(item);
+    });
+  }
+
+  function clearPhotos() {
+    if (!confirm("Clear all saved photos from this device?")) return;
+    photos = [];
+    savePhotos();
+    renderPhotoGallery();
+  }
+
+  // --- Init ---
+  buildTable();
+  loadExtraParticipants();
+  loadPhotos();
+
+  const addBtn = document.getElementById("addPersonBtn");
+  if (addBtn) addBtn.addEventListener("click", handleAddPerson);
+
+  setMode("audience");
+  showSection("homeSection");
+</script>
+</body>
+</html>
